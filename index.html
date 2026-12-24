@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Choose Your Track · The Bridge Program</title>
+<meta name="robots" content="noindex">
+<meta name="claude:search" content="A step-by-step quiz page where a programme participant confirms their details, answers 18 either-or questions and gets a ranked recommendation across four career tracks, then picks one. Blue and white cards with line icons, progress bar and result bars. Similar to a career aptitude or personality quiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   SETTINGS: paste your Apps Script web app URL between the quotes
+   ============================================================ */
+</style>
+<script>
+  const API_URL = 'https://script.google.com/macros/s/AKfycbxa0tCtFSTTXRi5vsQJkMg7nawzAo3muWpVkN0RPVLrt_Oh_EEpzCGOgZ2APn47di-F1Q/exec';
+  const LOGO_URL = 'https://lh3.googleusercontent.com/d/1M7O4jmUQPGH8xND8a_X7YqiZ53d1LtuG';
+</script>
+<style>
+:root{
+  --blue:#0470C0; --blue-d:#035A9B; --navy:#0B2F55; --sky:#7CC4EE; --pale:#EAF4FB; --gold:#F8C43C; --gold-soft:#FEF6DC;
+  --ink:#14213D; --muted:#5B6478; --line:#E3E7EE; --bg:#F4F7FB; --card:#FFFFFF; --red:#B42E29; --red-soft:#FCEAE9; --green:#1F8A5B;
+  --en:#E8892B; --pl:#7A4CC2; --gb:#0470C0; --dr:#169C8C;
+  --r:18px; --shadow:0 1px 2px rgba(11,47,85,.06),0 8px 24px rgba(11,47,85,.08);
+  --font:Avenir,'Avenir Next','Nunito Sans','Segoe UI',Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+button{font-family:inherit}
+.wrap{max-width:720px;margin:0 auto;padding:20px 16px 64px}
+header.top{display:flex;align-items:center;justify-content:space-between;padding:8px 4px 18px}
+header.top img{height:30px;width:auto}
+.stepper{font-size:13px;font-weight:600;color:var(--muted);letter-spacing:.04em}
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:32px 28px}
+@media (max-width:520px){.card{padding:24px 18px}}
+.hero{background:linear-gradient(135deg,var(--navy),var(--blue));color:#fff;border-radius:var(--r);padding:36px 28px;position:relative;overflow:hidden;box-shadow:var(--shadow)}
+.hero:after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:rgba(124,196,238,.18)}
+.kicker{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+h1{font-size:30px;line-height:1.15;margin:10px 0 12px;font-weight:700}
+h2{font-size:24px;line-height:1.2;margin:0 0 8px;font-weight:700;color:var(--navy)}
+h3{font-size:17px;margin:0 0 4px;font-weight:700;color:var(--navy)}
+p{margin:0 0 14px}
+.lead{font-size:17px;color:rgba(255,255,255,.88)}
+.sub{color:var(--muted);margin-bottom:22px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px 0 6px}
+@media (max-width:520px){.facts{grid-template-columns:1fr}}
+.fact{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:14px;display:flex;gap:10px;align-items:center;font-weight:600;font-size:14px}
+.fact svg{flex:none}
+.btn{display:inline-flex;align-items:center;gap:10px;border:0;border-radius:999px;padding:15px 26px;font-weight:700;font-size:16px;cursor:pointer;transition:transform .08s ease,background .2s}
+.btn:active{transform:scale(.98)}
+.btn-gold{background:var(--gold);color:var(--navy)}
+.btn-blue{background:var(--blue);color:#fff}
+.btn-blue:hover{background:var(--blue-d)}
+.btn-ghost{background:transparent;color:var(--muted);padding:15px 10px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:26px}
+.callout{display:flex;gap:14px;background:var(--gold-soft);border-radius:14px;padding:16px 18px;margin:0 0 22px}
+.callout.blue{background:var(--pale)}
+.callout svg{flex:none;margin-top:2px}
+.callout b{color:var(--navy)}
+.callout ul{margin:6px 0 0;padding-left:18px}
+.callout li{margin:3px 0}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media (max-width:560px){.grid3{grid-template-columns:1fr}}
+label{display:block;font-weight:700;font-size:14px;color:var(--navy);margin:0 0 6px}
+.hint{font-weight:600;color:var(--muted);font-size:12.5px}
+input[type=text],input[type=email],input[type=tel]{width:100%;font-family:inherit;font-size:16px;padding:13px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);outline:none;transition:border .2s}
+input:focus{border-color:var(--blue)}
+input.bad{border-color:var(--red);background:var(--red-soft)}
+.field{margin-bottom:16px}
+.err{color:var(--red);font-size:13px;font-weight:600;margin-top:6px;display:none}
+.check{display:flex;gap:12px;align-items:flex-start;background:var(--pale);border-radius:12px;padding:14px;cursor:pointer;font-weight:600;color:var(--navy);font-size:14.5px}
+.check input{width:20px;height:20px;margin-top:1px;accent-color:var(--blue);flex:none}
+/* progress */
+.prog{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin:4px 0 22px}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--sky));border-radius:99px;transition:width .35s ease}
+.qnum{font-size:13px;font-weight:700;color:var(--blue);letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px}
+.qtitle{font-size:21px;font-weight:700;color:var(--navy);margin:0 0 18px;line-height:1.3}
+.opt{width:100%;text-align:left;display:flex;gap:14px;align-items:center;background:#fff;border:2px solid var(--line);border-radius:16px;padding:18px;margin-bottom:12px;cursor:pointer;font-size:16.5px;font-weight:600;color:var(--ink);transition:border .15s,background .15s,transform .08s}
+.opt:hover{border-color:var(--sky)}
+.opt.sel{border-color:var(--blue);background:var(--pale)}
+.opt .badge{flex:none;width:38px;height:38px;border-radius:12px;background:var(--pale);color:var(--blue);display:grid;place-items:center;font-weight:700}
+.opt.sel .badge{background:var(--blue);color:#fff}
+/* results */
+.top-track{border-radius:var(--r);padding:28px;color:#fff;position:relative;overflow:hidden;margin-bottom:18px}
+.top-track .ico{width:64px;height:64px;border-radius:18px;background:rgba(255,255,255,.18);display:grid;place-items:center;margin-bottom:14px}
+.top-track h1{margin:4px 0 6px}
+.pct-big{font-size:15px;font-weight:700;opacity:.9}
+.bars{margin:8px 0 6px}
+.bar{display:grid;grid-template-columns:44px 1fr 56px;gap:12px;align-items:center;margin:12px 0}
+.bar .i{width:44px;height:44px;border-radius:12px;display:grid;place-items:center}
+.bar .n{font-weight:700;color:var(--navy);font-size:15px;margin-bottom:6px}
+.bar .t{height:10px;background:var(--line);border-radius:99px;overflow:hidden}
+.bar .t i{display:block;height:100%;border-radius:99px;width:0;transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.bar .p{font-weight:700;color:var(--navy);text-align:right}
+.traits{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0 18px}
+@media (max-width:560px){.traits{grid-template-columns:1fr}}
+.trait{border:1.5px solid var(--line);border-radius:14px;padding:12px 14px}
+.trait .lbl{font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.trait .val{font-weight:700;color:var(--navy);margin:2px 0 8px}
+.meter{display:flex;gap:3px}
+.meter span{flex:1;height:7px;border-radius:4px;background:var(--line)}
+.meter span.on{background:var(--blue)}
+/* track cards */
+.tcard{border:2px solid var(--line);border-radius:16px;margin-bottom:12px;overflow:hidden;background:#fff;transition:border .15s}
+.tcard.sel{border-color:var(--blue);box-shadow:0 0 0 4px rgba(4,112,192,.12)}
+.thead{display:flex;gap:14px;align-items:center;padding:16px;cursor:pointer}
+.thead .i{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;flex:none}
+.thead .meta{flex:1}
+.thead .tag{font-size:12px;font-weight:700;color:var(--muted)}
+.radio{width:24px;height:24px;border-radius:50%;border:2px solid var(--line);flex:none;display:grid;place-items:center}
+.tcard.sel .radio{border-color:var(--blue);background:var(--blue)}
+.tcard.sel .radio:after{content:"";width:8px;height:8px;border-radius:50%;background:#fff}
+.tbody{padding:0 16px 16px 78px;font-size:15px;color:var(--ink)}
+@media (max-width:520px){.tbody{padding:0 16px 16px}}
+.tbody h4{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:12px 0 4px}
+.tbody ul{margin:0;padding-left:18px}
+.more{background:none;border:0;color:var(--blue);font-weight:700;font-size:13.5px;cursor:pointer;padding:0 16px 14px 78px}
+@media (max-width:520px){.more{padding-left:16px}}
+.pill{display:inline-block;font-size:11.5px;font-weight:700;padding:4px 10px;border-radius:99px;background:var(--gold-soft);color:#8A6508;margin-left:6px;vertical-align:middle}
+.done-ico{width:84px;height:84px;border-radius:50%;background:var(--pale);display:grid;place-items:center;margin:4px auto 18px}
+.center{text-align:center}
+.summary{background:var(--bg);border-radius:14px;padding:16px 18px;margin:18px 0;text-align:left;font-size:15px}
+.summary div{display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-bottom:1px solid var(--line)}
+.summary div:last-child{border:0}
+.summary span{color:var(--muted)}
+.ref{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:18px;font-weight:700;background:var(--gold-soft);color:var(--navy);display:inline-block;padding:10px 16px;border-radius:10px;letter-spacing:.06em}
+.foot{text-align:center;color:var(--muted);font-size:12.5px;margin-top:28px}
+.hide{display:none!important}
+b,strong{font-weight:600}
+h1,h2{font-weight:700} h3{font-weight:600}
+.intro{margin-top:16px}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:6px 0 24px}
+@media (max-width:560px){.how{grid-template-columns:1fr}}
+.how>div{background:var(--bg);border-radius:14px;padding:14px 16px;font-size:14.5px}
+.how .n{width:28px;height:28px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:600;font-size:13px;margin-bottom:8px}
+.tl{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-top:1px solid var(--line)}
+.tl:first-of-type{border-top:0}
+.tl .i{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;flex:none}
+.tl p{margin:2px 0 0;color:var(--muted);font-size:14.5px}
+.fade{animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.spinner{width:18px;height:18px;border:3px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <img id="logo" alt="The Afara Initiative">
+    <div class="stepper" id="stepper"></div>
+  </header>
+  <main id="app"></main>
+  <div class="foot">The Bridge Program · The Afara Initiative</div>
+</div>
+
+<script>
+/* ============================================================
+   ICONS (line style)
+   ============================================================ */
+const I = {
+  rocket:'<path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/>',
+  landmark:'<line x1="3" x2="21" y1="22" y2="22"/><line x1="6" x2="6" y1="18" y2="11"/><line x1="10" x2="10" y1="18" y2="11"/><line x1="14" x2="14" y1="18" y2="11"/><line x1="18" x2="18" y1="18" y2="11"/><polygon points="12 2 20 7 4 7"/>',
+  globe:'<circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/>',
+  flask:'<path d="M10 2v7.31"/><path d="M14 9.3V1.99"/><path d="M8.5 2h7"/><path d="M14 9.3a6.5 6.5 0 1 1-4 0"/><path d="M5.52 16h12.96"/>',
+  clock:'<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>',
+  list:'<path d="M3 12h.01"/><path d="M3 18h.01"/><path d="M3 6h.01"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M8 6h13"/>',
+  compass:'<circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>',
+  user:'<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
+  alert:'<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/>',
+  info:'<circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>',
+  arrow:'<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
+  back:'<path d="m12 19-7-7 7-7"/><path d="M19 12H5"/>',
+  check:'<path d="M20 6 9 17l-5-5"/>',
+  scale:'<path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/>',
+  spark:'<path d="M9.94 14.06 4 20"/><path d="m18 3 3 3-12.5 12.5L5 21l.5-3.5z"/>'
+};
+const svg = (n, s = 22, c = 'currentColor', w = 1.8) =>
+  `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round">${I[n]}</svg>`;
+
+/* ============================================================
+   TRACKS
+   ============================================================ */
+const TRACKS = {
+  EN:{name:'Entrepreneurship', icon:'rocket', color:'#E8892B', tint:'#FDF0E3', traits:['P','M','N'],
+    line:'Leading by building and owning something new.',
+    focus:['Finding real problems and testing ideas with the people who have them','Business models, customers and how value turns into money','Raising resources and building a team around an idea'],
+    fits:['You would rather own an outcome than wait for permission','You are comfortable with uncertainty and starting from nothing'],
+    wrong:['You mainly want a clear career ladder and a steady salary','You care more about the idea itself than whether anyone will pay for it']},
+  PL:{name:'Public Leadership', icon:'landmark', color:'#7A4CC2', tint:'#F1ECFA', traits:['P','G','S'],
+    line:'Leading through public institutions, policy and civic action.',
+    focus:['How government and public policy actually work','Building coalitions, advocacy and public communication','Ethics and leadership in public life'],
+    fits:['You are drawn to problems that affect everyone, not just customers','You have patience for slow systems and the people inside them'],
+    wrong:['Compromise and slow progress frustrate you more than they motivate you','What you really want is to build and sell a product']},
+  GB:{name:'Global Business Leadership', icon:'globe', color:'#0470C0', tint:'#E6F1FA', traits:['D','M','S'],
+    line:'Leading inside established organisations, across markets and borders.',
+    focus:['How large organisations, strategy and markets work','Managing stakeholders and earning influence inside a hierarchy','Professional excellence and global careers'],
+    fits:['You do your best work with structure, scale and high standards','You want to learn from the best organisations in the world'],
+    wrong:['Hierarchy and procedure drain you','You would rather own your own venture than lead within one']},
+  DR:{name:'Deep Research, Innovation and Invention', icon:'flask', color:'#169C8C', tint:'#E4F5F3', traits:['D','G','N'],
+    line:'Leading through knowledge, research and invention.',
+    focus:['Asking sharp questions and answering them with rigour','Research methods, evidence and graduate study','Turning discoveries into inventions that change things'],
+    fits:['You care about why something works, not only that it works','You are happy to work on long horizons'],
+    wrong:['You need quick, visible results to stay motivated','You would rather persuade people than investigate a question']}
+};
+const ORDER = ['EN','PL','GB','DR'];
+
+/* ============================================================
+   THREE TRAITS AND 18 QUESTIONS
+   Each answer scores one side of one trait.
+   P people / D depth;  M market value / G public good;  N new / S systems
+   ============================================================ */
+const TRAIT = {
+  PD:{label:'How you lead', a:'Through people', b:'Through depth', ak:'P', bk:'D'},
+  MG:{label:'How you measure success', a:'Market value', b:'Public good', ak:'M', bk:'G'},
+  NS:{label:'What you prefer to do', a:'Build something new', b:'Improve big systems', ak:'N', bk:'S'}
+};
+const Q = [
+  {a:"I'd rather be known for bringing people together.", b:"I'd rather be known for knowing something better than anyone else.", t:'PD', A:'P'},
+  {a:"I judge an idea by whether it creates value someone will pay for.", b:"I judge an idea by whether it makes society better or wiser, even if nobody pays.", t:'MG', A:'M'},
+  {a:"I'd rather build something from nothing.", b:"I'd rather make a large existing system work better.", t:'NS', A:'N'},
+  {a:"I do my best thinking alone with the problem.", b:"I do my best thinking out loud with other people.", t:'PD', A:'D'},
+  {a:"I want to see the results of my work within months.", b:"I'm happy to wait years to know whether my work mattered.", t:'MG', A:'M'},
+  {a:"I'd rather have a clear path upward in a big organisation.", b:"I'd rather make my own path, even if it is uncertain.", t:'NS', A:'S'},
+  {a:"I'd rather persuade the room than prepare the analysis.", b:"I'd rather prepare the analysis than persuade the room.", t:'PD', A:'P'},
+  {a:"Money is a fair scoreboard for how useful something is.", b:"Money is a poor scoreboard for the things that matter most.", t:'MG', A:'M'},
+  {a:"Failing ten times to get one breakthrough sounds exciting.", b:"Steady, reliable progress sounds better than chasing breakthroughs.", t:'NS', A:'N'},
+  {a:"I prefer to get the facts right before I act.", b:"I'm comfortable acting before I have all the facts.", t:'PD', A:'D'},
+  {a:"I'd rather work for the public good, even if it pays less.", b:"I'd rather build wealth first, then decide how to give back.", t:'MG', A:'G'},
+  {a:"I'm good at working through hierarchies and many stakeholders.", b:"I work best with freedom and few people to answer to.", t:'NS', A:'S'},
+  {a:"I'd rather master a craft over many years.", b:"I'd rather rally people around a vision now.", t:'PD', A:'D'},
+  {a:"Shared purpose brings out my best.", b:"Competition brings out my best.", t:'MG', A:'G'},
+  {a:"I'd rather question how things are done than learn how they are done.", b:"I'd rather learn how things are done before I try to change them.", t:'NS', A:'N'},
+  {a:"Being in the spotlight gives me energy.", b:"I'd rather my work speak while I stay in the background.", t:'PD', A:'P'},
+  {a:"I'd rather solve an important problem that has no buyer.", b:"I'd rather solve a smaller problem that has a clear buyer.", t:'MG', A:'G'},
+  {a:"Rules and procedures help me do good work at scale.", b:"Rules and procedures mostly get in the way of new ideas.", t:'NS', A:'S'}
+];
+const OPP = {P:'D',D:'P',M:'G',G:'M',N:'S',S:'N'};
+
+/* ============================================================
+   STATE
+   ============================================================ */
+const S = { step:0, token:'', details:{}, answers:Array(Q.length).fill(null), qi:0, result:null, choice:null, open:{} };
+const STEPS = ['Welcome','Your details','18 questions','Your result','Choose your track','Done'];
+
+function token(){ const p=new URLSearchParams(location.search); return (p.get('id')||'').trim(); }
+
+/* ============================================================
+   SCORING
+   ============================================================ */
+function score(){
+  const side = {P:0,D:0,M:0,G:0,N:0,S:0};
+  S.answers.forEach((ans,i)=>{ const q=Q[i]; const k = ans==='A' ? q.A : OPP[q.A]; side[k]++; });
+  const pts = {}; ORDER.forEach(t => pts[t] = TRACKS[t].traits.reduce((s,k)=>s+side[k],0));
+  const ranking = ORDER.slice().sort((x,y)=>{
+    if (pts[y]!==pts[x]) return pts[y]-pts[x];
+    // tie-break: the trait where the two tracks differ with the larger margin
+    const diff = TRACKS[x].traits.filter((k,j)=>k!==TRACKS[y].traits[j]);
+    let best=0, winner=0;
+    diff.forEach(k=>{ const m=Math.abs(side[k]-side[OPP[k]]); if(m>best){best=m; winner = side[k]>side[OPP[k]] ? -1 : 1;} });
+    return winner || ORDER.indexOf(x)-ORDER.indexOf(y);
+  });
+  const pct = {}; ORDER.forEach(t => pct[t] = Math.round(pts[t]/18*100));
+  const closeCall = pts[ranking[0]] - pts[ranking[1]] <= 2;
+  return {side, pts, pct, ranking, closeCall};
+}
+
+function why(r){
+  const t = TRACKS[r.ranking[0]], s = r.side, bits = [];
+  [['PD','P','D'],['MG','M','G'],['NS','N','S']].forEach(([key,a,b])=>{
+    const lean = s[a]>=s[b] ? a : b, n = Math.max(s[a],s[b]);
+    const label = lean===TRAIT[key].ak ? TRAIT[key].a : TRAIT[key].b;
+    bits.push({key, lean, n, label, split:n===3});
+  });
+  const phr = {P:'work through people',D:'work through depth and expertise',M:'measure success in value created for customers and markets',G:'measure success in the public good',N:'prefer building something new',S:'prefer improving big systems that already exist'};
+  const strong = bits.filter(b=>!b.split).map(b=>phr[b.lean]);
+  const split = bits.filter(b=>b.split);
+  let txt = strong.length
+    ? `Across your answers, you ${strong.length>1 ? strong.slice(0,-1).join(', ')+' and '+strong.slice(-1) : strong[0]}. `
+    : `Your answers were evenly balanced across all three traits. `;
+  txt += `That combination sits closest to ${t.name}: ${t.line.charAt(0).toLowerCase()+t.line.slice(1)}`;
+  if (split.length) txt += ` You were evenly split on ${split.map(b=>TRAIT[b.key].label.toLowerCase()).join(' and ')}, so read the descriptions of your top two tracks carefully.`;
+  return {txt, bits};
+}
+
+/* ============================================================
+   RENDER
+   ============================================================ */
+const app = document.getElementById('app');
+function stepper(){ document.getElementById('stepper').textContent = S.step===0 ? '' : `STEP ${Math.min(S.step,5)} OF 5 · ${STEPS[S.step].toUpperCase()}`; }
+function go(n){ S.step=n; render(); window.scrollTo({top:0,behavior:'smooth'}); }
+function esc(s){ return String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+
+function render(){
+  stepper();
+  const v = [vWelcome,vDetails,vQuestions,vResult,vChoose,vDone][S.step]();
+  app.innerHTML = `<div class="fade">${v}</div>`;
+  bind();
+}
+
+function vWelcome(){
+  const tracks = ORDER.map(k=>{ const t=TRACKS[k]; return `
+    <div class="tl"><div class="i" style="background:${t.tint}">${svg(t.icon,22,t.color)}</div>
+      <div><h3>${t.name}</h3><p>${t.line} ${t.focus[0]}.</p></div></div>`; }).join('');
+  return `
+  <section class="hero">
+    <div class="kicker">The Bridge Program · Winter 2026 cohort</div>
+    <h1>Choose your post-camp track</h1>
+    <p class="lead">You made it through camp. For the rest of the programme you will specialise in one of four tracks, and this is where you choose it.</p>
+    <div class="facts">
+      <div class="fact">${svg('clock',20,'#F8C43C')} About 8 minutes</div>
+      <div class="fact">${svg('list',20,'#F8C43C')} 18 either-or questions</div>
+      <div class="fact">${svg('compass',20,'#F8C43C')} You choose the track</div>
+    </div>
+  </section>
+  <section class="card intro">
+    <h2>How this works</h2>
+    <p class="sub">Set aside a quiet ten minutes and complete it in one sitting.</p>
+    <div class="how">
+      <div><div class="n">1</div><b>Confirm your details.</b> Your name, personal email and WhatsApp number become your official record for post-camp.</div>
+      <div><div class="n">2</div><b>Answer 18 questions.</b> Each one gives you two statements. Pick the one that is more true of you.</div>
+      <div><div class="n">3</div><b>See your result and choose.</b> We show how well each track fits you and why. Then you make the final choice.</div>
+    </div>
+    <div class="callout blue">${svg('info',22,'#0470C0')}<div>There are no right or wrong answers, and no track is better than another. The questions are designed so that answering to reach a particular track rarely works, so answer honestly. The recommendation is a guide; you can choose any track.</div></div>
+    <h2 style="margin-top:6px">The four tracks</h2>
+    <p class="sub" style="margin-bottom:6px">Every track is a leadership track. They differ in where and how you lead.</p>
+    ${tracks}
+    <div class="row"><span class="hint">Your answers are only used by the Bridge team.</span><button class="btn btn-blue" data-go="1">Start ${svg('arrow',18)}</button></div>
+  </section>`;
+}
+
+function vDetails(){
+  const d = S.details;
+  return `
+  <section class="card">
+    <h2>Confirm your details</h2>
+    <p class="sub">We will use these details for the rest of your programme, so check every letter.</p>
+    <div class="callout">${svg('alert',22,'#B07A00')}<div><b>Your first test of post-camp starts here.</b>
+      <ul>
+        <li><b>Email:</b> use a personal email you check regularly, with enough space. Not a school or work email. This is the email you must use to join every post-camp class.</li>
+        <li><b>WhatsApp:</b> give a number that is active on WhatsApp.</li>
+        <li><b>Name:</b> spell it exactly as you want it on your records and certificate.</li>
+      </ul></div></div>
+    <div class="grid3">
+      <div class="field"><label for="f1">First name</label><input type="text" id="f1" value="${esc(d.first)}" autocomplete="given-name"></div>
+      <div class="field"><label for="f2">Middle name <span class="hint">(optional)</span></label><input type="text" id="f2" value="${esc(d.middle)}" autocomplete="additional-name"></div>
+      <div class="field"><label for="f3">Last name</label><input type="text" id="f3" value="${esc(d.last)}" autocomplete="family-name"></div>
+    </div>
+    <div class="field"><label for="f4">Personal email</label><input type="email" id="f4" value="${esc(d.email)}" autocomplete="email"><div class="err" id="e4"></div></div>
+    <div class="field"><label for="f5">Type your personal email again</label><input type="email" id="f5" value="${esc(d.email2)}"><div class="err" id="e5">The two emails do not match.</div></div>
+    <div class="field"><label for="f6">WhatsApp number <span class="hint">(with country code, e.g. +234 803 123 4567)</span></label><input type="tel" id="f6" value="${esc(d.phone)}" autocomplete="tel"><div class="err" id="e6">Enter a full phone number.</div></div>
+    <label class="check"><input type="checkbox" id="f7" ${d.ok?'checked':''}> I have checked my name spelling, my email and my WhatsApp number, and they are correct.</label>
+    <div class="row"><button class="btn btn-ghost" data-go="0">${svg('back',18)} Back</button><button class="btn btn-blue" id="next1">Continue ${svg('arrow',18)}</button></div>
+  </section>`;
+}
+
+function vQuestions(){
+  const i = S.qi, q = Q[i], a = S.answers[i], done = S.answers.filter(Boolean).length;
+  return `
+  <section class="card">
+    <div class="qnum">Question ${i+1} of ${Q.length}</div>
+    <div class="prog"><i style="width:${(done/Q.length)*100}%"></i></div>
+    <div class="qtitle">Which is closer to you?</div>
+    <button class="opt ${a==='A'?'sel':''}" data-ans="A"><span class="badge">A</span><span>${q.a}</span></button>
+    <button class="opt ${a==='B'?'sel':''}" data-ans="B"><span class="badge">B</span><span>${q.b}</span></button>
+    <p class="hint" style="margin-top:6px">Neither may fit perfectly. Pick the one that is more true of you, not the one that sounds better.</p>
+    <div class="row"><button class="btn btn-ghost" id="qback">${svg('back',18)} Back</button>
+      ${i===Q.length-1 ? `<button class="btn btn-blue" id="qsee" ${done<Q.length?'disabled':''}>See my result ${svg('arrow',18)}</button>` : `<button class="btn btn-blue" id="qnext" ${a?'':'disabled'}>Next ${svg('arrow',18)}</button>`}
+    </div>
+  </section>`;
+}
+
+function vResult(){
+  const r = S.result || (S.result = score()), top = TRACKS[r.ranking[0]], w = why(r);
+  const bars = r.ranking.map(k=>{ const t=TRACKS[k]; return `
+    <div class="bar"><div class="i" style="background:${t.tint}">${svg(t.icon,22,t.color)}</div>
+      <div><div class="n">${t.name}</div><div class="t"><i data-w="${r.pct[k]}" style="background:${t.color}"></i></div></div>
+      <div class="p">${r.pct[k]}%</div></div>`; }).join('');
+  const traits = w.bits.map(b=>{ const on=b.n; return `
+    <div class="trait"><div class="lbl">${TRAIT[b.key].label}</div><div class="val">${b.split?'Evenly split':b.label}</div>
+      <div class="meter">${[0,1,2,3,4,5].map(j=>`<span class="${j<on?'on':''}"></span>`).join('')}</div></div>`; }).join('');
+  return `
+  <section class="top-track" style="background:linear-gradient(135deg,${top.color},${shade(top.color)})">
+    <div class="ico">${svg(top.icon,34,'#fff')}</div>
+    <div class="kicker" style="color:#fff;opacity:.85">Your strongest fit</div>
+    <h1>${top.name}</h1>
+    <div class="pct-big">${r.pct[r.ranking[0]]}% match · ${top.line}</div>
+  </section>
+  ${r.closeCall ? `<div class="callout">${svg('scale',22,'#B07A00')}<div><b>Close call.</b> ${TRACKS[r.ranking[0]].name} and ${TRACKS[r.ranking[1]].name} are within two points of each other, so both could suit you. Read both descriptions on the next step before you choose.</div></div>` : ''}
+  <section class="card">
+    <h3>Why this recommendation</h3>
+    <p>${w.txt}</p>
+    <div class="traits">${traits}</div>
+    <h3 style="margin-top:8px">How all four tracks ranked</h3>
+    <div class="bars">${bars}</div>
+    <div class="callout blue" style="margin-top:18px">${svg('info',22,'#0470C0')}<div>This is a recommendation, not an instruction. On the next step you can choose any of the four tracks.</div></div>
+    <div class="row"><button class="btn btn-ghost" id="rback">${svg('back',18)} Change answers</button><button class="btn btn-blue" data-go="4">Choose my track ${svg('arrow',18)}</button></div>
+  </section>`;
+}
+
+function vChoose(){
+  const r = S.result;
+  const cards = r.ranking.map((k,idx)=>{ const t=TRACKS[k], open=S.open[k]!==undefined ? S.open[k] : idx===0, sel=S.choice===k; return `
+    <div class="tcard ${sel?'sel':''}">
+      <div class="thead" data-pick="${k}">
+        <div class="i" style="background:${t.tint}">${svg(t.icon,24,t.color)}</div>
+        <div class="meta"><h3>${t.name}${idx===0?'<span class="pill">Recommended</span>':''}</h3><div class="tag">${r.pct[k]}% match · ${t.line}</div></div>
+        <div class="radio"></div>
+      </div>
+      ${open ? `<div class="tbody">
+        <h4>What you will focus on</h4><ul>${t.focus.map(x=>`<li>${x}</li>`).join('')}</ul>
+        <h4>This track fits you if</h4><ul>${t.fits.map(x=>`<li>${x}</li>`).join('')}</ul>
+        <h4>You may have picked wrongly if</h4><ul>${t.wrong.map(x=>`<li>${x}</li>`).join('')}</ul>
+      </div>` : ''}
+      <button class="more" data-tog="${k}">${open?'Hide details':'Read about this track'}</button>
+    </div>`; }).join('');
+  return `
+  <section class="card">
+    <h2>Choose your track</h2>
+    <p class="sub">Read before you choose. Changing tracks later is disruptive for you and for your track, so choose the one you will commit to.</p>
+    ${cards}
+    <label class="check" style="margin-top:8px"><input type="checkbox" id="commit" ${S.commit?'checked':''}> I understand this is my final track choice for post-camp.</label>
+    <div class="row"><button class="btn btn-ghost" data-go="3">${svg('back',18)} Back</button>
+      <button class="btn btn-blue" id="submit" ${S.choice&&S.commit?'':'disabled'}>Submit my choice ${svg('check',18)}</button></div>
+  </section>`;
+}
+
+function vDone(){
+  const d=S.details, t=TRACKS[S.choice];
+  if (S.saved) return `
+  <section class="card center">
+    <div class="done-ico">${svg('check',40,'#0470C0',2.4)}</div>
+    <h2>You're in, ${esc(d.first)}.</h2>
+    <p class="sub">Your track choice and details have been saved. Keep an eye on your email for what happens next.</p>
+    <div class="summary">
+      <div><span>Name</span><b>${esc([d.first,d.middle,d.last].filter(Boolean).join(' '))}</b></div>
+      <div><span>Email</span><b>${esc(d.email)}</b></div>
+      <div><span>WhatsApp</span><b>${esc(d.phone)}</b></div>
+      <div><span>Your track</span><b style="color:${t.color}">${t.name}</b></div>
+    </div>
+    <p class="hint">Reference: ${esc(S.ref||'')}</p>
+  </section>`;
+  return `
+  <section class="card center">
+    <div class="done-ico" style="background:var(--red-soft)">${svg('alert',38,'#B42E29',2.2)}</div>
+    <h2>We couldn't confirm your submission</h2>
+    <p class="sub">Your choice may not have saved. Please try again. If it still fails, send this code and your chosen track to the Bridge team on WhatsApp.</p>
+    <div class="ref">${esc(S.ref || ('TBP-' + (S.token||'NOTOKEN')))}</div>
+    <div class="row" style="justify-content:center"><button class="btn btn-blue" id="retry">Try again</button></div>
+  </section>`;
+}
+
+function shade(hex){ const n=parseInt(hex.slice(1),16); const f=v=>Math.max(0,Math.round(v*.72)); return '#'+[f(n>>16),f((n>>8)&255),f(n&255)].map(x=>x.toString(16).padStart(2,'0')).join(''); }
+
+/* ============================================================
+   EVENTS
+   ============================================================ */
+function bind(){
+  app.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(+b.dataset.go));
+  if (S.step===1){
+    const ids=['f1','f2','f3','f4','f5','f6'], keys=['first','middle','last','email','email2','phone'];
+    ids.forEach((id,j)=>{ document.getElementById(id).oninput=e=>{ S.details[keys[j]]=e.target.value; e.target.classList.remove('bad'); }; });
+    document.getElementById('f7').onchange=e=>S.details.ok=e.target.checked;
+    document.getElementById('next1').onclick=validate;
+  }
+  if (S.step===2){
+    app.querySelectorAll('[data-ans]').forEach(b=>b.onclick=()=>{
+      S.answers[S.qi]=b.dataset.ans; S.result=null;
+      if (S.qi<Q.length-1) setTimeout(()=>{ S.qi++; render(); },180); else render();
+    });
+    const nb=document.getElementById('qnext'); if(nb) nb.onclick=()=>{ S.qi++; render(); };
+    const sb=document.getElementById('qsee'); if(sb) sb.onclick=()=>{ S.result=score(); go(3); };
+    document.getElementById('qback').onclick=()=>{ if(S.qi>0){S.qi--; render();} else go(1); };
+  }
+  if (S.step===3){
+    requestAnimationFrame(()=>app.querySelectorAll('.bar .t i').forEach(el=>el.style.width=el.dataset.w+'%'));
+    document.getElementById('rback').onclick=()=>{ S.qi=0; go(2); };
+  }
+  if (S.step===4){
+    app.querySelectorAll('[data-pick]').forEach(el=>el.onclick=()=>{ S.choice=el.dataset.pick; render(); });
+    app.querySelectorAll('[data-tog]').forEach(el=>el.onclick=e=>{ e.stopPropagation(); const k=el.dataset.tog, idx=S.result.ranking.indexOf(k); const cur=S.open[k]!==undefined?S.open[k]:idx===0; S.open[k]=!cur; render(); });
+    document.getElementById('commit').onchange=e=>{ S.commit=e.target.checked; render(); };
+    document.getElementById('submit').onclick=submit;
+  }
+  if (S.step===5){ const r=document.getElementById('retry'); if(r) r.onclick=submit; }
+}
+
+function validate(){
+  const d=S.details; let ok=true;
+  const req=[['f1',d.first],['f3',d.last]];
+  req.forEach(([id,v])=>{ if(!v||!v.trim()){document.getElementById(id).classList.add('bad'); ok=false;} });
+  const em=(d.email||'').trim().toLowerCase(), e4=document.getElementById('e4');
+  e4.style.display='none';
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){ e4.textContent='Enter a valid email address.'; e4.style.display='block'; document.getElementById('f4').classList.add('bad'); ok=false; }
+  else if(/\.edu(\.|$)|\.ac\.|student|unilag|oauife|ui\.edu|abu\.edu|unimaid|theafarainitiative/.test(em.split('@')[1])){ e4.textContent='This looks like a school or work email. Please use a personal email address.'; e4.style.display='block'; document.getElementById('f4').classList.add('bad'); ok=false; }
+  const e5=document.getElementById('e5'); e5.style.display='none';
+  if(em && em!==(d.email2||'').trim().toLowerCase()){ e5.style.display='block'; document.getElementById('f5').classList.add('bad'); ok=false; }
+  const ph=(d.phone||'').replace(/[^\d+]/g,''), e6=document.getElementById('e6'); e6.style.display='none';
+  if(ph.replace(/\D/g,'').length<10){ e6.style.display='block'; document.getElementById('f6').classList.add('bad'); ok=false; }
+  if(!d.ok){ ok=false; document.querySelector('.check').style.outline='2px solid #B42E29'; }
+  if(ok){ ['first','middle','last'].forEach(k=>d[k]=(d[k]||'').trim().replace(/\s+/g,' ')); d.email=em; go(2); }
+}
+
+async function submit(){
+  const btn=document.getElementById('submit')||document.getElementById('retry');
+  if(btn){ btn.disabled=true; btn.innerHTML='<span class="spinner"></span> Saving'; }
+  const r=S.result, d=S.details;
+  const payload={ token:S.token, firstName:d.first, middleName:d.middle||'', lastName:d.last, email:d.email, phone:d.phone,
+    answers:S.answers.join(''), traits:r.side, scores:Object.fromEntries(ORDER.map(k=>[TRACKS[k].name,r.pct[k]])),
+    ranking:r.ranking.map(k=>TRACKS[k].name), closeCall:r.closeCall, selected:TRACKS[S.choice].name,
+    followedRecommendation:S.choice===r.ranking[0], userAgent:navigator.userAgent };
+  if(!API_URL.startsWith('https://')){ S.saved=true; S.ref='PREVIEW, NOT SAVED'; go(5); return; }
+  try{
+    const res=await fetch(API_URL,{method:'POST',body:JSON.stringify(payload)});
+    const out=await res.json();
+    S.saved=!!out.ok; S.ref=out.ref||'';
+  }catch(e){ S.saved=false; S.ref='TBP-'+(S.token||'NOTOKEN')+'-'+S.choice; }
+  go(5);
+}
+
+/* ============================================================
+   START: prefill from personal link
+   ============================================================ */
+async function start(){
+  const logo=document.getElementById('logo');
+  logo.onerror=()=>{ const t=document.createElement('b'); t.textContent='The Bridge Program'; t.style.color='#0B2F55'; logo.replaceWith(t); };
+  logo.src=LOGO_URL;
+  if(!API_URL.startsWith('https://')){ const b=document.createElement('div'); b.className='callout blue'; b.style.marginBottom='16px'; b.innerHTML=svg('info',20,'#0470C0')+'<div><b>Preview mode.</b> Click through freely; nothing you enter is saved.</div>'; app.before(b); }
+  S.token=token();
+  render();
+  if(S.token && API_URL.startsWith('https://')){
+    try{
+      const res=await fetch(API_URL+'?id='+encodeURIComponent(S.token));
+      const p=await res.json();
+      if(p && p.found){ Object.assign(S.details,{first:p.firstName||'',middle:p.middleName||'',last:p.lastName||'',email:p.email||'',email2:'',phone:p.phone||''}); if(S.step===1) render(); }
+    }catch(e){ /* typing details by hand still works */ }
+  }
+}
+const H=window.claude&&window.claude.hot;
+if(H&&H.ready){ H.snapshot(()=>S); H.ready(d=>{ if(d&&d.answers) Object.assign(S,d); start(); }); } else start();
+</script>
+</body>
+</html>
